@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#171717" />
+    <meta name="description" content="Generate dark humor and jokes based on tone and topic." />
+    <title>Grimly — Joke Generator</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23171717'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia' font-size='38' fill='%23d8ff52'%3EG%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Grimly home">
+          <span class="brand-mark" aria-hidden="true">G</span>
+          <span>GRIMLY</span>
+        </a>
+        <button class="icon-button" id="history-toggle" type="button" aria-label="Open joke history" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 7v5l3 2M3.05 11a9 9 0 1 1 2.2 6.2M3 16v-5h5" />
+          </svg>
+        </button>
+      </header>
+
+      <section class="generator" aria-labelledby="page-title">
+        <div class="heading">
+          <p class="eyebrow">THE DARK SIDE OF FUNNY</p>
+          <h1 id="page-title">A little death,<br /><em>a lot of laughs.</em></h1>
+        </div>
+
+        <article class="joke-card" aria-live="polite">
+          <div class="joke-card__top">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="joke-meta">ABSURD • LIFE</span>
+            <button class="copy-button" id="copy-button" type="button" aria-label="Copy joke">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="8" y="8" width="11" height="11" rx="2" />
+                <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" />
+              </svg>
+              <span>Copy</span>
+            </button>
+          </div>
+          <blockquote id="joke-text">“Life is like a box of chocolates. Mostly regret, with a few nuts and an expiration date.”</blockquote>
+        </article>
+
+        <div class="controls" aria-label="Joke preferences">
+          <fieldset>
+            <legend>TONE</legend>
+            <div class="segmented" id="tone-options">
+              <button type="button" class="option active" data-value="absurd" aria-pressed="true">Absurd</button>
+              <button type="button" class="option" data-value="macabre" aria-pressed="false">Macabre</button>
+              <button type="button" class="option" data-value="playful" aria-pressed="false">Playful</button>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>TOPIC</legend>
+            <label class="select-wrap">
+              <select id="topic-select" aria-label="Joke topic">
+                <option value="life">Life</option>
+                <option value="work">Work</option>
+                <option value="relationships">Relationships</option>
+                <option value="technology">Technology</option>
+                <option value="afterlife">Afterlife</option>
+                <option value="random">Surprise me</option>
+              </select>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" /></svg>
+            </label>
+          </fieldset>
+
+          <button class="generate-button" id="generate-button" type="button">
+            <span>Generate joke</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <aside class="history-panel" id="history-panel" aria-hidden="true" aria-label="Joke history">
+      <div class="history-panel__header">
+        <h2>Recent jokes</h2>
+        <button class="icon-button" id="history-close" type="button" aria-label="Close joke history">×</button>
+      </div>
+      <div id="history-list" class="history-list"></div>
+      <button class="clear-history" id="clear-history" type="button">Clear history</button>
+    </aside>
+    <div class="backdrop" id="backdrop"></div>
+    <div class="toast" id="toast" role="status">Copied to clipboard</div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
